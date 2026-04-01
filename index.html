@@ -12,10 +12,6 @@
 
 /* Dark Mode Styles */
 
-#google_translate_element {
-  display: none;
-}
-
 body.dark {
   background: #121212;
   color: #e0f7ff; /* Neon light text */
@@ -32,16 +28,16 @@ body.dark nav ul li {
 }
 
 body.dark .hero {
-  background: linear-gradient(to right, #0e0f0f, #002b80);
+  background: linear-gradient(to right, #0e0f0f, #f65c5c);
   color: #e0f7ff;
 }
 
 body.dark .hero button {
-  background: #4f46e5;
+  background: #a8e546;
   color: #fff;
 }
 body.dark nav ul li:hover {
-  color: #00f7ff;
+  color: #00ff62;
 }
 
 body.dark .card {
@@ -124,12 +120,12 @@ nav.scrolled {
 /* HERO */
 .hero{
 height:90vh;
-background:linear-gradient(to right,#002b80,#0e0f0f);
+background:linear-gradient(to right,#3B82F6,#0e0f0f);
 display:flex;
 align-items:center;
 justify-content:center;
 text-align:center;
-color:white;
+color:#ffffff;
 padding:20px;
 }
 
@@ -152,7 +148,7 @@ padding:20px;
 padding:14px 30px;
 border:none;
 background:white;
-color:#0033a0;
+color:#121212;
 font-weight:bold;
 border-radius:8px;
 cursor:pointer;
@@ -189,12 +185,12 @@ transition:0.4s;
 
 .card:hover {
   transform: scale(1.07);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  box-shadow: 0 30px 30px rgba(0,0,0,0.15);
 }
 
 /* STATS */
 .stats{
-background:#0033a0;
+background:#2225ce;
 color:white;
 padding:80px 20px;
 display:grid;
@@ -234,51 +230,324 @@ margin-bottom:15px;
   <img src="c:\Users\RH\Downloads\TGU-removebg-preview.png" alt="TGU Logo">
 </div>
 <ul>
-<li>Home</li>
-<li>Programs</li>
-<li>Research</li>
-<li>About</li>
-<li>Contact</li>
+<li data-translate="home">Home</li>
+<li data-translate="programs">Programs</li>
+<li data-translate="research">Research</li>
+<li data-translate="about">About</li>
+<li data-translate="contact">Contact</li>
 </ul>
 
-
-<div id="google_translate_element"></div>
 
 <select id="languageSelector">
   <option value="en">EN</option>
   <option value="ar">AR</option>
-  <option value="zh">中文</option>
   <option value="de">DE</option>
-  <option value="ja">JP</option>
-  <option value="ko">KR</option>
   <option value="es">ES</option>
-  <option value="it">IT</option>
   <option value="ru">RU</option>
-  <option value="pt">PT</option>
+  <option value="zh">中文</option>
+  <option value="ja">日本</option>
+  <option value="ko">KR</option>
 </select>
 
 </nav>
 <!-- AOS JS -->
 
 
-<script>
-document.getElementById("languageSelector").addEventListener("change", function () {
-  const lang = this.value;
 
-  if(lang === "en"){
-    window.location.reload(); // يرجع إنجليزي
-  } else {
-    const url = window.location.href;
-    window.location.href =
-      "https://translate.google.com/translate?sl=auto&tl=" +
-      lang +
-      "&u=" +
-      encodeURIComponent(url);
+
+
+
+
+<script>
+const translations = {
+  en: {
+    title: "Glow Up Teens Now",
+    desc: "Helping teens grow and build confidence every day.",
+    home: "Home",
+    programs: "Programs",
+    research: "Research",
+    about: "About",
+    contact: "Contact",
+    core: "Our Core Assessments",
+    eng: "TGU English Pro",
+    eng_desc: "International English proficiency assessment.",
+    grad: "TGU Graduate Exam",
+    grad_desc: "Standardized test for master’s and doctoral programs.",
+    coun: "180+ Countries",
+    served: "Countries Served",
+    footer_about: "Global leader in educational testing solutions.",
+    footer_programs: "Programs",
+    footer_support: "Support",
+    footer_legal: "Legal",
+
+legal: "Legal",
+privacy: "Privacy Policy",
+terms: "Terms of Service",
+support: "Support",
+help: "Help Center",
+contact_us: "Contact Us",
+faqs: "FAQs",
+takers: "5M+",
+annual: "Annual Test Takers",
+years: "75 Years",
+excellence: "Testing Excellence"
+  },
+
+  ar: {
+    title: "تطوير المراهقين الآن",
+    desc: "نساعد المراهقين على النمو وبناء الثقة يوميًا.",
+    home: "الرئيسية",
+    programs: "البرامج",
+    research: "الأبحاث",
+    about: "من نحن",
+    contact: "اتصل بنا",
+    core: "التقييمات الأساسية",
+    eng: "اختبار الإنجليزية",
+    eng_desc: "اختبار كفاءة اللغة الإنجليزية.",
+    grad: "اختبار الدراسات العليا",
+    grad_desc: "اختبار للماجستير والدكتوراه.",
+    coun: "180+ دولة",
+    served: "الدول التي نخدمها",
+    footer_about: "شركة رائدة في حلول التعليم.",
+    footer_programs: "البرامج",
+    footer_support: "الدعم",
+    footer_legal: "القوانين",
+    legal: "القوانين",
+privacy: "سياسة الخصوصية",
+terms: "شروط الاستخدام",
+support: "الدعم",
+help: "مركز المساعدة",
+contact_us: "اتصل بنا",
+faqs: "الأسئلة الشائعة",
+takers: "5 مليون+",
+annual: "عدد المتقدمين سنويًا",
+years: "75 سنة",
+excellence: "التميز في الاختبارات"
+  },
+
+  de: {
+    title: "Jugend Wachstum",
+    desc: "Wir helfen Jugendlichen jeden Tag.",
+    home: "Startseite",
+    programs: "Programme",
+    research: "Forschung",
+    about: "Über uns",
+    contact: "Kontakt",
+    core: "Unsere Tests",
+    eng: "Englisch Test",
+    eng_desc: "Englisch Bewertung.",
+    grad: "Abschlussprüfung",
+    grad_desc: "Standardisierte Prüfung.",
+    coun: "180+ Länder",
+    served: "Bediente Länder",
+    footer_about: "Führendes Bildungsunternehmen.",
+    footer_programs: "Programme",
+    footer_support: "Support",
+    footer_legal: "Rechtliches",
+    legal: "Rechtliches",
+privacy: "Datenschutz",
+terms: "Nutzungsbedingungen",
+support: "Support",
+help: "Hilfezentrum",
+contact_us: "Kontakt",
+faqs: "FAQs",
+takers: "5 Mio+",
+annual: "Jährliche Testteilnehmer",
+years: "75 Jahre",
+excellence: "Prüfungsqualität"
+  },
+
+  es: {
+    title: "Juventud Crecimiento",
+    desc: "Ayudamos a los adolescentes a crecer cada día.",
+    home: "Inicio",
+    programs: "Programas",
+    research: "Investigación",
+    about: "Sobre nosotros",
+    contact: "Contacto",
+    core: "Evaluaciones principales",
+    eng: "Examen de inglés",
+    eng_desc: "Evaluación internacional de inglés.",
+    grad: "Examen de posgrado",
+    grad_desc: "Examen estándar.",
+    coun: "180+ Países",
+    served: "Países atendidos",
+    footer_about: "Líder en educación.",
+    footer_programs: "Programas",
+    footer_support: "Soporte",
+    footer_legal: "Legal",
+    legal: "Legal",
+privacy: "Privacidad",
+terms: "Términos de servicio",
+support: "Soporte",
+help: "Centro de ayuda",
+contact_us: "Contacto",
+faqs: "Preguntas frecuentes",
+takers: "5M+",
+annual: "Examinados anuales",
+years: "75 años",
+excellence: "Excelencia en pruebas"
+  },
+
+  ru: {
+    title: "Рост подростков",
+    desc: "Помогаем подросткам развиваться каждый день.",
+    home: "Главная",
+    programs: "Программы",
+    research: "Исследования",
+    about: "О нас",
+    contact: "Контакты",
+    core: "Основные тесты",
+    eng: "Английский тест",
+    eng_desc: "Международный тест.",
+    grad: "Экзамен магистратуры",
+    grad_desc: "Стандартизированный экзамен.",
+    coun: "180+ стран",
+    served: "Обслуживаемые страны",
+    footer_about: "Лидер в образовании.",
+    footer_programs: "Программы",
+    footer_support: "Поддержка",
+    footer_legal: "Право",
+    legal: "Право",
+privacy: "Конфиденциальность",
+terms: "Условия использования",
+support: "Поддержка",
+help: "Центр помощи",
+contact_us: "Контакты",
+faqs: "Вопросы",
+takers: "5 млн+",
+annual: "Экзаменуемые в год",
+years: "75 лет",
+excellence: "Качество тестов"
+  },
+
+  zh: {
+    title: "青少年成长",
+    desc: "帮助青少年每天成长。",
+    home: "首页",
+    programs: "课程",
+    research: "研究",
+    about: "关于",
+    contact: "联系",
+    core: "核心测试",
+    eng: "英语考试",
+    eng_desc: "国际英语评估。",
+    grad: "研究生考试",
+    grad_desc: "标准考试。",
+    coun: "180+ 个国家",
+    served: "服务国家",
+    footer_about: "教育领先者。",
+    footer_programs: "课程",
+    footer_support: "支持",
+    footer_legal: "法律",
+    legal: "法律",
+privacy: "隐私政策",
+terms: "使用条款",
+support: "支持",
+help: "帮助中心",
+contact_us: "联系",
+faqs: "常见问题",
+takers: "500万+",
+annual: "年度考生",
+years: "75年",
+excellence: "考试质量"
+  },
+
+  ja: {
+    title: "ティーン成長",
+    desc: "毎日成長をサポートします。",
+    home: "ホーム",
+    programs: "プログラム",
+    research: "研究",
+    about: "私たちについて",
+    contact: "連絡",
+    core: "主要テスト",
+    eng: "英語試験",
+    eng_desc: "国際評価。",
+    grad: "大学院試験",
+    grad_desc: "標準試験。",
+    coun: "180か国以上",
+    served: "サービス対象国",
+    footer_about: "教育リーダー。",
+    footer_programs: "プログラム",
+    footer_support: "サポート",
+    footer_legal: "法務",
+    legal: "法務",
+privacy: "プライバシー",
+terms: "利用規約",
+support: "サポート",
+help: "ヘルプセンター",
+contact_us: "お問い合わせ",
+faqs: "よくある質問",
+takers: "500万+",
+annual: "年間受験者",
+years: "75年",
+excellence: "試験の質"
+  },
+
+  ko: {
+    title: "청소년 성장",
+    desc: "매일 성장을 돕습니다.",
+    home: "홈",
+    programs: "프로그램",
+    research: "연구",
+    about: "소개",
+    contact: "연락",
+    core: "핵심 시험",
+    eng: "영어 시험",
+    eng_desc: "국제 평가.",
+    grad: "대학원 시험",
+    grad_desc: "표준 시험.",
+    coun: "180개국",
+    served: "서비스 국가",
+    footer_about: "교육 선두기업.",
+    footer_programs: "프로그램",
+    footer_support: "지원",
+    footer_legal: "법률",
+    legal: "법률",
+privacy: "개인정보",
+terms: "이용약관",
+support: "지원",
+help: "도움말 센터",
+contact_us: "연락",
+faqs: "자주 묻는 질문",
+takers: "500만+",
+annual: "연간 응시자",
+years: "75년",
+excellence: "시험 품질"
   }
+};
+
+function changeLanguage(lang){
+  const elements = document.querySelectorAll("[data-translate]");
+
+  elements.forEach(el => {
+    const key = el.getAttribute("data-translate");
+
+    if(translations[lang] && translations[lang][key]){
+      el.innerText = translations[lang][key];
+    }
+  });
+
+  localStorage.setItem("lang", lang);
+}
+
+// تشغيل اللغة المحفوظة
+window.addEventListener("load", () => {
+  const saved = localStorage.getItem("lang") || "en";
+  changeLanguage(saved);
+
+  const selector = document.getElementById("languageSelector");
+  if(selector) selector.value = saved;
+});
+
+// تغيير اللغة
+document.getElementById("languageSelector").addEventListener("change", function(){
+  changeLanguage(this.value);
 });
 </script>
 
-<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
 
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
@@ -374,30 +643,30 @@ alert("Welcome to the eLearning website!");
 <!-- HERO -->
 <section class="hero">
   <div data-aos="fade-up">
-    <h1>Glow Up Teens Now</h1>
-    <p>Helping teens grow, build confidence, and improve themselves every day.</p>
+    <h1 data-translate="title">Glow Up Teens Now</h1>
+    <p data-translate="desc">Helping teens grow, build confidence, and improve themselves every day.</p>
     <button>Explore Programs</button>
   </div>
 </section>
 
 <!-- PROGRAMS -->
 <section class="section">
-<h2>Our Core Assessments</h2>
+<h2 data-translate="core">Our Core Assessments</h2>
 
 <div class="cards">
   <div class="card" data-aos="fade-up" data-aos-delay="100">
-    <h3>TGU English Pro</h3>
-    <p>International English proficiency assessment.</p>
+    <h3 data-translate="eng">TGU English Pro</h3>
+    <p data-translate="eng_desc">International English proficiency assessment.</p>
   </div>
 
   <div class="card" data-aos="fade-up" data-aos-delay="200">
-    <h3>TGU Graduate Exam</h3>
-    <p>Standardized test for master’s and doctoral programs.</p>
+   <h3 data-translate="grad">TGU Graduate Exam</h3>
+   <p data-translate="grad_desc">Standardized test...</p>
   </div>
 
   <div class="card" data-aos="fade-up" data-aos-delay="300">
-    <h3>TGU Business Certificate</h3>
-    <p>Professional certification for business excellence.</p>
+    <h3 data-translate="grad">TGU Graduate Exam</h3>
+    <p data-translate="grad_desc">Standardized test...</p>
   </div>
 </div>
 </section>
@@ -405,31 +674,30 @@ alert("Welcome to the eLearning website!");
 <!-- STATS -->
 <section class="stats">
 <div>
-<h2>180+</h2>
-<p>Countries Served</p>
+<h2 data-translate="coun">180+</h2>
+<p data-translate="served">Countries Served</p>
 </div>
 <div>
-<h2>5M+</h2>
-<p>Annual Test Takers</p>
+<h2 data-translate="takers">5M+</h2>
+<p data-translate="annual">Annual Test Takers</p>
 </div>
 <div>
-<h2>75 Years</h2>
-<p>Testing Excellence</p>
+<h2 data-translate="years">75 Years</h2>
+<p data-translate="excellence">Testing Excellence</p>
 </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
 <div>
-<h4>About TGU</h4>
-<p>Global leader in educational testing solutions.</p>
+<h4 data-translate="footer_about">About TGU</h4>
+<p data-translate="footer_about">Global leader in educational testing solutions.</p>
 </div>
 
 <div>
-<h4>Programs</h4>
-<p>English Pro</p>
-<p>Graduate Exam</p>
-<p>Business Cert</p>
+<h4 data-translate="footer_programs">Programs</h4>
+<h4 data-translate="footer_support">Support</h4>
+<h4 data-translate="footer_legal">Legal</h4>
 </div>
 
 <div>
@@ -440,9 +708,9 @@ alert("Welcome to the eLearning website!");
 </div>
 
 <div>
-<h4>Legal</h4>
-<p>Privacy Policy</p>
-<p>Terms of Service</p>
+<h4 data-translate="legal">Legal</h4>
+<p data-translate="privacy">Privacy Policy</p>
+<p data-translate="terms">Terms of Service</p>
 </div>
 </footer>
 

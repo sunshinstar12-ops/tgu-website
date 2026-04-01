@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}Community - TGU{% endblock %}
+
+{% block content %}
+<style>
+/* ---------- Form & Upload ---------- */
+textarea.form-control{
+  border-radius: 10px;
+  resize: none;
+}
+input.form-control-file{
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 5px;
+}
+
+/* ---------- Post Card ---------- */
+.post-card{
+  border-radius: 15px;
+  transition: 0.3s;
+  margin-bottom:20px;
+  background:white;
+}
+.post-card:hover{
+  transform: scale(1.01);
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+.post-image{
+  max-height: 400px;
+  object-fit: cover;
+  border-radius:10px;
+  margin-top:10px;
+}
+
+/* ---------- Reaction Buttons ---------- */
+.reaction-btn{
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+.reaction-btn span{
+  margin-left:5px;
+}
+
+/* ---------- Responsive ---------- */
+@media(max-width:992px){
+  .col-lg-3{
+    display:none;
+  }
+  .col-lg-6{
+    flex:0 0 100%;
+    max-width:100%;
+  }
+}
+</style>
+
+<div class="row">
+
+  <!-- Left Sidebar -->
+  <div class="col-lg-3 mb-4">
+    <div class="card p-3 shadow-sm">
+      <h5>Profile</h5>
+      <p>Name: John Doe</p>
+      <p>Posts: {{ posts|length }}</p>
+    </div>
+  </div>
+
+  <!-- Main Feed -->
+  <div class="col-lg-6">
+    <h2 class="mb-4">Community Feed</h2>
+
+    <!-- Add New Post -->
+    <div class="card mb-4 shadow-sm p-3 post-card">
+      <form action="{{ url_for('add_post') }}" method="POST" enctype="multipart/form-data">
+        <textarea name="content" class="form-control mb-2" rows="3" placeholder="What's on your mind?"></textarea>
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <input type="file" name="image" class="form-control-file">
+          <button class="btn btn-primary" type="submit">Post</button>
+        </div>
+      </form>
+    </div>
+
+    {% for post in posts %}
+    <div class="card shadow-sm post-card">
+      <div class="card-body">
+        <!-- User & Time -->
+        <div class="d-flex justify-content-between mb-2">
+          <strong>User {{ post.user_id }}</strong>
+          <small class="text-muted">{{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+        </div>
+
+        <!-- Content & Image -->
+        <p>{{ post.content }}</p>
+        {% if post.image_path %}
+        <img src="{{ url_for('static', filename='uploads/' ~ post.image_path.split('/')[-1]) }}" class="img-fluid post-image">
+        {% endif %}
+
+        <!-- Reactions -->
+<div class="mt-2 d-flex gap-2 flex-wrap">
+   <button class="btn btn-outline-primary btn-sm reaction-btn"
+        onclick="reactPost({{ post.id|int }}, 'like', this)">
+     👍 Like <span class="badge bg-primary">{{ post.likes|default(0) }}</span>
+   </button>
+
+   <button class="btn btn-outline-danger btn-sm reaction-btn"
+        onclick="reactPost({{ post.id|int }}, 'love', this)">
+     ❤️ Love <span class="badge bg-danger">{{ post.love|default(0) }}</span>
+   </button>
+
+   <button class="btn btn-outline-warning btn-sm reaction-btn"
+        onclick="reactPost({{ post.id|int }}, 'haha', this)">
+     😂 Haha <span class="badge bg-warning text-dark">{{ post.haha|default(0) }}</span>
+   </button>
+
+   <button class="btn btn-outline-info btn-sm reaction-btn"
+        onclick="reactPost({{ post.id|int }}, 'wow', this)">
+     😮 Wow <span class="badge bg-info text-dark">{{ post.wow|default(0) }}</span>
+   </button>
+
+   <button class="btn btn-outline-secondary btn-sm reaction-btn"
+        onclick="reactPost({{ post.id|int }}, 'sad', this)">
+     😢 Sad <span class="badge bg-secondary">{{ post.sad|default(0) }}</span>
+   </button>
+
+   <button class="btn btn-outline-dark btn-sm reaction-btn"
+        onclick="reactPost({{ post.id|int }}, 'angry', this)">
+     😡 Angry <span class="badge bg-dark">{{ post.angry|default(0) }}</span>
+   </button>
+</div>
+
+        <!-- Comment Button -->
+        <div class="mt-2">
+          <button class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('comment-form-{{ post.id }}').classList.toggle('d-none')">Comment</button>
+        </div>
+
+        <!-- Comment Form -->
+        <form action="{{ url_for('add_comment', post_id=post.id) }}" method="POST" class="mt-2 d-none" id="comment-form-{{ post.id }}">
+          <div class="input-group">
+            <input type="text" name="comment" class="form-control" placeholder="Write a comment...">
+            <button class="btn btn-primary" type="submit">Post</button>
+          </div>
+        </form>
+
+        <!-- Comments -->
+        {% for comment in post.comment_set %}
+        <div class="mt-2 ps-3 border-start">
+          <small><strong>User {{ comment.user_id }}:</strong> {{ comment.comment }}</small>
+        </div>
+        {% endfor %}
+
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Right Sidebar -->
+  <div class="col-lg-3 mb-4">
+    <div class="card p-3 shadow-sm">
+      <h5>Suggested Programs</h5>
+      <ul>
+        <li>TGU English Pro</li>
+        <li>TGU Graduate Exam</li>
+        <li>TGU Business Cert</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function reactPost(postId, reaction, btn){
+    fetch(`/react/${postId}/${reaction}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" }
+    })
+    .then(response => response.json())
+    .then(data => {
+        const counts = data.counts;
+        btn.querySelector("span").textContent = counts[reaction];
+    });
+}
+</script>
+{% endblock %}

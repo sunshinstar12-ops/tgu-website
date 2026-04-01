@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>E-learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+<!-- AOS CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+/* NAVBAR */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.05);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo img{
+  display:block;
+  height:50px; /* ممكن تعدلي */
+  width: 90px;
+}
+.logo img:hover{
+  transform: scale(1.1);
+  transition:0.3s;
+}
+nav ul{
+list-style:none;
+display:flex;
+gap:40px;
+}
+
+nav ul li{
+cursor:pointer;
+transition:0.3s;
+}
+
+nav ul li:hover{
+  color:#00c3ff;
+}
+nav.scrolled {
+  background: #383634;
+  padding: 12px 80px;
+  transition: 0.4s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+
+
+
+
+
+
+
+
+
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding:80px 20px;
+}
+
+.hero h1{
+font-size:38px;
+margin-bottom:10px;
+}
+
+.hero p{
+color:#555;
+}
+
+.hero input{
+padding:12px;
+width:260px;
+border-radius:8px;
+border:1px solid #ccc;
+margin-top:20px;
+}
+
+/* COURSES */
+
+.courses{
+padding:40px 80px;
+}
+
+.courses h2{
+margin-bottom:25px;
+}
+
+.course-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.course-card{
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.course-card:hover{
+transform:translateY(-6px);
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.course-card img{
+width:100%;
+height:140px;
+object-fit:cover;
+}
+
+.course-content{
+padding:15px;
+}
+
+.course-content h3{
+margin:0 0 5px 0;
+}
+
+.course-content p{
+font-size:14px;
+color:#666;
+}
+
+.rating{
+color:orange;
+font-size:14px;
+margin:5px 0;
+}
+
+
+
+
+/* FOOTER */
+footer{
+background:#111;
+color:white;
+padding:60px 80px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:40px;
+font-size:14px;
+}
+
+footer h4{
+margin-bottom:15px;
+}
+</style>
+
+</head>
+
+<body>
+
+
+<button id="darkModeToggle"><span></span></button>
+
+
+
+<!-- NAVBAR -->
+<nav>
+<div class="logo" style="display:flex; align-items:center; gap:10px;">
+  <img src="c:\Users\RH\Downloads\TGU-removebg-preview.png" alt="TGU Logo">
+</div>
+<ul>
+<li data-translate="home">Home</li>
+<li data-translate="programs">Programs</li>
+<li data-translate="research">Research</li>
+<li data-translate="about">About</li>
+<li data-translate="contact">Contact</li>
+</ul>
+
+
+<select id="languageSelector">
+  <option value="en">EN</option>
+  <option value="ar">AR</option>
+  <option value="de">DE</option>
+  <option value="es">ES</option>
+  <option value="ru">RU</option>
+  <option value="zh">中文</option>
+  <option value="ja">日本</option>
+  <option value="ko">KR</option>
+</select>
+</nav>
+
+
+<script>
+
+
+
+window.addEventListener("scroll", function(){
+  const nav = document.querySelector("nav");
+  if(window.scrollY > 50){
+    nav.classList.add("scrolled");
+  } else {
+    nav.classList.remove("scrolled");
+  }
+});
+
+
+
+
+
+
+</script>
+
+
+
+
+
+<section class="hero">
+
+<h1 data-translate="hero_title">Advance your engineering skills</h1>
+<p data-translate="hero_desc">Learn programming and technology with top mentors</p>
+<input type="text" data-translate-placeholder="search" placeholder="Search courses">
+
+</section>
+
+
+<section class="courses">
+
+<h2 data-translate="popular">Popular Courses</h2>
+
+<div class="course-grid">
+
+<div class="course-card">
+
+<img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97">
+
+<div class="course-content">
+
+<h3 data-translate="web_dev">Web Development</h3>
+<p data-translate="web_desc">Learn HTML, CSS, JavaScript</p>
+
+<div class="rating">⭐⭐⭐⭐☆</div>
+
+<p>By Ahmed</p>
+
+</div>
+
+</div>
+
+
+<div class="course-card">
+
+<img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c">
+
+<div class="course-content">
+
+
+<h3 data-translate="python">Python Programming</h3>
+<p data-translate="python_desc">Build real world projects</p>
+
+<div class="rating">⭐⭐⭐⭐⭐</div>
+
+<p>By Sara</p>
+
+</div>
+
+</div>
+
+
+<div class="course-card">
+
+<img src="https://images.unsplash.com/photo-1526378722484-bd91ca387e72">
+
+<div class="course-content">
+
+<h3 data-translate="uiux">UI / UX Design</h3>
+<p data-translate="uiux_desc">Design beautiful interfaces</p>
+
+<div class="rating">⭐⭐⭐⭐☆</div>
+
+<p>By Omar</p>
+
+</div>
+
+</div>
+
+
+<div class="course-card">
+
+<img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd">
+
+<div class="course-content">
+
+<h3 data-translate="data">Data Science</h3>
+<p data-translate="data_desc">Analyze data using Python</p>
+
+<div class="rating">⭐⭐⭐⭐⭐</div>
+
+<p>By Mona</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<script>
+
+
+const darkModeBtn = document.getElementById("darkModeToggle");
+
+darkModeBtn.onclick = function(){
+  document.body.classList.toggle("dark");
+}
+
+function showMessage(){
+
+alert("Welcome to the eLearning website!");
+
+}
+
+</script>
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+<div>
+<h4 data-translate="footer_about">About TGU</h4>
+<p data-translate="footer_about">Global leader in educational testing solutions.</p>
+</div>
+
+<div>
+<h4 data-translate="footer_programs">Programs</h4>
+<h4 data-translate="footer_support">Support</h4>
+<h4 data-translate="footer_legal">Legal</h4>
+</div>
+
+<div>
+<h4>Support</h4>
+<p>Help Center</p>
+<p>Contact Us</p>
+<p>FAQs</p>
+</div>
+
+<div>
+<h4 data-translate="legal">Legal</h4>
+<p data-translate="privacy">Privacy Policy</p>
+<p data-translate="terms">Terms of Service</p>
+</div>
+</footer>
+
+
+
+
+
+
+</body>
+</html>
+```            ترجم ده كمات

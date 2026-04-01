@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Task Manager Pro</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+/* NAVBAR */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.05);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo img{
+  display:block;
+  height:50px; /* ممكن تعدلي */
+  width: 90px;
+}
+.logo img:hover{
+  transform: scale(1.1);
+  transition:0.3s;
+}
+nav ul{
+list-style:none;
+display:flex;
+gap:40px;
+}
+
+nav ul li{
+cursor:pointer;
+transition:0.3s;
+}
+
+nav ul li:hover{
+  color:#00c3ff;
+}
+nav.scrolled {
+  background: #383634;
+  padding: 12px 80px;
+  transition: 0.4s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+
+
+
+/* FOOTER */
+footer{
+background:#111;
+color:white;
+padding:60px 80px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:40px;
+font-size:14px;
+}
+
+footer h4{
+margin-bottom:15px;
+}
+
+
+
+/* Dark Mode Styles */
+body.dark {
+  background: #121212;
+  color: #e0f7ff; /* Neon light text */
+  transition: background 0.5s, color 0.5s;
+}
+
+body.dark header {
+  background: linear-gradient(135deg, #1f1f1f, #3b3b3b);
+  color: #e0f7ff;
+}
+
+body.dark .card {
+  background: #1e1e1e;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+  color: #e0f7ff;
+}
+
+body.dark .card-content p,
+body.dark .card-content h3,
+body.dark .label {
+  color: #e0f7ff;
+  text-shadow: 0 0 5px #00f7ff, 0 0 10px #00f7ff;
+}
+
+body.dark .search-bar input,
+body.dark select,
+body.dark .filters button,
+body.dark .pagination button {
+  background: #2a2a2a;
+  color: #e0f7ff;
+  border: 1px solid #444;
+}
+
+body.dark .card-content button {
+  background: #4f46e5;
+  color: #fff;
+}
+
+/* Dark Mode Toggle Button */
+#darkModeToggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background: #fff;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: 0.5s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+/* Moon Icon Animation */
+#darkModeToggle span {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #4f46e5;
+  position: relative;
+  transition: 0.5s;
+}
+body.dark #darkModeToggle span {
+  background: #fff;
+  box-shadow: 0 0 10px #00f7ff, 0 0 20px #00f7ff;
+}
+body.dark #darkModeToggle span::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8px;
+  width: 12px;
+  height: 12px;
+  background: #121212;
+  border-radius: 50%;
+}
+
+
+
+*{
+box-sizing:border-box;
+}
+
+body{
+font-family: "Segoe UI", Arial;
+background:linear-gradient(135deg,#667eea,#764ba2);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+margin:0;
+}
+
+.container{
+background:white;
+width:420px;
+padding:30px;
+border-radius:16px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+h1{
+text-align:center;
+color:#444;
+margin-bottom:25px;
+}
+
+.task-box{
+display:flex;
+gap:10px;
+margin-bottom:25px;
+}
+
+input{
+flex:1;
+padding:12px;
+border-radius:8px;
+border:1px solid #ddd;
+font-size:14px;
+}
+
+input:focus{
+outline:none;
+border-color:#667eea;
+}
+
+button{
+background:#667eea;
+color:white;
+border:none;
+padding:10px 14px;
+border-radius:8px;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+background:#5563d1;
+transform:scale(1.05);
+}
+
+ul{
+list-style:none;
+padding:0;
+margin:0;
+}
+
+li{
+background:#f8f9ff;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+transition:0.2s;
+}
+
+li:hover{
+background:#eef0ff;
+}
+
+.actions button{
+margin-left:5px;
+padding:6px 10px;
+font-size:14px;
+}
+
+.actions button:first-child{
+background:#22c55e;
+}
+
+.actions button:last-child{
+background:#ef4444;
+}
+
+h2{
+margin-top:25px;
+color:#555;
+font-size:18px;
+}
+
+#activityLog li{
+font-size:13px;
+color:#666;
+background:#fafafa;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+<nav>
+<div class="logo" style="display:flex; align-items:center; gap:10px;">
+  <img src="c:\Users\RH\Downloads\TGU-removebg-preview.png" alt="TGU Logo">
+</div>
+<ul>
+<li data-translate="home">Home</li>
+<li data-translate="programs">Programs</li>
+<li data-translate="research">Research</li>
+<li data-translate="about">About</li>
+<li data-translate="contact">Contact</li>
+</ul>
+
+
+<select id="languageSelector">
+  <option value="en">EN</option>
+  <option value="ar">AR</option>
+  <option value="de">DE</option>
+  <option value="es">ES</option>
+  <option value="ru">RU</option>
+  <option value="zh">中文</option>
+  <option value="ja">日本</option>
+  <option value="ko">KR</option>
+</select>
+</nav>
+
+
+<script>
+
+
+const translations = {
+  en: {
+    home: "Home",
+    programs: "Programs",
+    research: "Research",
+    about: "About",
+    contact: "Contact",
+
+    footer_about: "About TGU",
+    footer_programs: "Programs",
+    footer_support: "Support",
+    footer_legal: "Legal",
+
+    privacy: "Privacy Policy",
+    terms: "Terms of Service",
+
+    task_title: "Task Manager",
+    add_task: "Add new task",
+    add: "Add",
+    tasks: "Tasks",
+    activity_log: "Activity Log"
+  },
+
+  ar: {
+    home: "الرئيسية",
+    programs: "البرامج",
+    research: "الأبحاث",
+    about: "عن الموقع",
+    contact: "تواصل معنا",
+
+    footer_about: "عن TGU",
+    footer_programs: "البرامج",
+    footer_support: "الدعم",
+    footer_legal: "قانوني",
+
+    privacy: "سياسة الخصوصية",
+    terms: "شروط الاستخدام",
+
+    task_title: "مدير المهام",
+    add_task: "إضافة مهمة جديدة",
+    add: "إضافة",
+    tasks: "المهام",
+    activity_log: "سجل النشاط"
+  },
+
+  de: {
+    home: "Startseite",
+    programs: "Programme",
+    research: "Forschung",
+    about: "Über uns",
+    contact: "Kontakt",
+
+    footer_about: "Über TGU",
+    footer_programs: "Programme",
+    footer_support: "Support",
+    footer_legal: "Rechtliches",
+
+    privacy: "Datenschutzrichtlinie",
+    terms: "Nutzungsbedingungen",
+
+    task_title: "Aufgabenmanager",
+    add_task: "Neue Aufgabe hinzufügen",
+    add: "Hinzufügen",
+    tasks: "Aufgaben",
+    activity_log: "Aktivitätsprotokoll"
+  },
+
+  es: {
+    home: "Inicio",
+    programs: "Programas",
+    research: "Investigación",
+    about: "Acerca de",
+    contact: "Contacto",
+
+    footer_about: "Sobre TGU",
+    footer_programs: "Programas",
+    footer_support: "Soporte",
+    footer_legal: "Legal",
+
+    privacy: "Política de privacidad",
+    terms: "Términos de servicio",
+
+    task_title: "Gestor de tareas",
+    add_task: "Agregar nueva tarea",
+    add: "Agregar",
+    tasks: "Tareas",
+    activity_log: "Registro de actividad"
+  },
+
+  ru: {
+    home: "Главная",
+    programs: "Программы",
+    research: "Исследования",
+    about: "О нас",
+    contact: "Контакты",
+
+    footer_about: "О TGU",
+    footer_programs: "Программы",
+    footer_support: "Поддержка",
+    footer_legal: "Правовая информация",
+
+    privacy: "Политика конфиденциальности",
+    terms: "Условия использования",
+
+    task_title: "Менеджер задач",
+    add_task: "Добавить задачу",
+    add: "Добавить",
+    tasks: "Задачи",
+    activity_log: "Журнал активности"
+  },
+
+  zh: {
+    home: "首页",
+    programs: "课程",
+    research: "研究",
+    about: "关于",
+    contact: "联系",
+
+    footer_about: "关于TGU",
+    footer_programs: "课程",
+    footer_support: "支持",
+    footer_legal: "法律",
+
+    privacy: "隐私政策",
+    terms: "服务条款",
+
+    task_title: "任务管理器",
+    add_task: "添加新任务",
+    add: "添加",
+    tasks: "任务",
+    activity_log: "活动记录"
+  },
+
+  ja: {
+    home: "ホーム",
+    programs: "プログラム",
+    research: "研究",
+    about: "について",
+    contact: "連絡先",
+
+    footer_about: "TGUについて",
+    footer_programs: "プログラム",
+    footer_support: "サポート",
+    footer_legal: "法律",
+
+    privacy: "プライバシーポリシー",
+    terms: "利用規約",
+
+    task_title: "タスク管理",
+    add_task: "新しいタスクを追加",
+    add: "追加",
+    tasks: "タスク",
+    activity_log: "アクティビティログ"
+  },
+
+  ko: {
+    home: "홈",
+    programs: "프로그램",
+    research: "연구",
+    about: "소개",
+    contact: "연락처",
+
+    footer_about: "TGU 소개",
+    footer_programs: "프로그램",
+    footer_support: "지원",
+    footer_legal: "법률",
+
+    privacy: "개인정보 보호정책",
+    terms: "이용 약관",
+
+    task_title: "작업 관리자",
+    add_task: "새 작업 추가",
+    add: "추가",
+    tasks: "작업",
+    activity_log: "활동 기록"
+  }
+};
+
+function translatePage(lang){
+  document.querySelectorAll("[data-translate]").forEach(el=>{
+    const key = el.getAttribute("data-translate");
+    if(translations[lang][key]){
+      el.textContent = translations[lang][key];
+    }
+  });
+
+  document.querySelectorAll("[data-translate-placeholder]").forEach(el=>{
+    const key = el.getAttribute("data-translate-placeholder");
+    if(translations[lang][key]){
+      el.placeholder = translations[lang][key];
+    }
+  });
+}
+
+document.getElementById("languageSelector").addEventListener("change", function(){
+  translatePage(this.value);
+});
+
+
+
+window.addEventListener("scroll", function(){
+  const nav = document.querySelector("nav");
+  if(window.scrollY > 50){
+    nav.classList.add("scrolled");
+  } else {
+    nav.classList.remove("scrolled");
+  }
+});
+</script>
+
+
+
+
+<button id="darkModeToggle"><span></span></button>
+
+<div class="container">
+
+<h1>Task Manager</h1>
+
+<div class="task-box">
+
+<input id="taskInput" placeholder="Add new task">
+
+<button onclick="addTask()">Add</button>
+
+</div>
+
+<h2>Tasks</h2>
+
+<ul id="taskList"></ul>
+
+<h2>Activity Log</h2>
+
+<ul id="activityLog"></ul>
+
+</div>
+
+<script>
+
+
+const darkModeBtn = document.getElementById("darkModeToggle");
+
+darkModeBtn.onclick = function(){
+  document.body.classList.toggle("dark");
+}
+
+let tasks = JSON.parse(localStorage.getItem("tasks")) || []
+let activities = JSON.parse(localStorage.getItem("activities")) || []
+
+function saveData(){
+localStorage.setItem("tasks",JSON.stringify(tasks))
+localStorage.setItem("activities",JSON.stringify(activities))
+}
+
+function addTask(){
+
+let input=document.getElementById("taskInput")
+let text=input.value.trim()
+
+if(text==="") return
+
+tasks.push(text)
+
+activities.push("Task added: "+text+" at "+new Date().toLocaleTimeString())
+
+input.value=""
+
+saveData()
+render()
+
+}
+
+function completeTask(index){
+
+let task=tasks[index]
+
+tasks.splice(index,1)
+
+activities.push("Task completed: "+task+" at "+new Date().toLocaleTimeString())
+
+saveData()
+render()
+
+}
+
+function deleteTask(index){
+
+let task=tasks[index]
+
+tasks.splice(index,1)
+
+activities.push("Task deleted: "+task)
+
+saveData()
+render()
+
+}
+
+function render(){
+
+let list=document.getElementById("taskList")
+list.innerHTML=""
+
+tasks.forEach((task,index)=>{
+
+let li=document.createElement("li")
+
+li.innerHTML=`
+${task}
+
+<div class="actions">
+
+<button onclick="completeTask(${index})">✓</button>
+
+<button onclick="deleteTask(${index})">🗑</button>
+
+</div>
+`
+
+list.appendChild(li)
+
+})
+
+let log=document.getElementById("activityLog")
+log.innerHTML=""
+
+activities.slice().reverse().forEach(act=>{
+
+let li=document.createElement("li")
+li.textContent=act
+
+log.appendChild(li)
+
+})
+
+}
+
+render()
+
+</script>
+
+
+<!-- FOOTER -->
+<footer>
+<div>
+<h4 data-translate="footer_about">About TGU</h4>
+<p data-translate="footer_about">Global leader in educational testing solutions.</p>
+</div>
+
+<div>
+<h4 data-translate="footer_programs">Programs</h4>
+<h4 data-translate="footer_support">Support</h4>
+<h4 data-translate="footer_legal">Legal</h4>
+</div>
+
+<div>
+<h4>Support</h4>
+<p>Help Center</p>
+<p>Contact Us</p>
+<p>FAQs</p>
+</div>
+
+<div>
+<h4 data-translate="legal">Legal</h4>
+<p data-translate="privacy">Privacy Policy</p>
+<p data-translate="terms">Terms of Service</p>
+</div>
+</footer>
+
+
+
+
+</body>
+</html>
+
